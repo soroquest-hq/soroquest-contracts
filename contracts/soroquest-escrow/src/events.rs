@@ -1,3 +1,9 @@
+// `Events::publish` is deprecated in favor of the `#[contractevent]` macro
+// (soroban-sdk 30), but migrating the whole event schema is out of scope for
+// this change; the manual-publish pattern documented in
+// docs/architecture.md is kept as-is.
+#![allow(deprecated)]
+
 use soroban_sdk::{symbol_short, Address, Env};
 
 /// Emitted when a new bounty is posted and funds enter escrow.

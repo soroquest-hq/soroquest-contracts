@@ -5,10 +5,7 @@ extern crate std;
 use super::*;
 use soroban_sdk::{
     testutils::{Address as _, Events, Ledger},
-    token::{
-        Client as TokenClient,
-        StellarAssetClient as TokenAdminClient,
-    },
+    token::{Client as TokenClient, StellarAssetClient as TokenAdminClient},
     Address, Env, String,
 };
 
@@ -23,7 +20,7 @@ fn create_token<'a>(env: &'a Env, admin: &Address) -> (TokenClient<'a>, TokenAdm
 fn setup() -> (Env, SoroQuestEscrowClient<'static>) {
     let env = Env::default();
     env.mock_all_auths();
-    let contract_id = env.register_contract(None, SoroQuestEscrow);
+    let contract_id = env.register(SoroQuestEscrow, ());
     let client = SoroQuestEscrowClient::new(&env, &contract_id);
     (env, client)
 }
@@ -129,7 +126,7 @@ fn test_cancel_claimed_before_deadline() {
     let (token, token_admin) = create_token(&env, &admin);
 
     token_admin.mint(&owner, &1000);
-    
+
     env.ledger().with_mut(|li| li.sequence_number = 100);
 
     let id = client.post_bounty(
@@ -228,7 +225,7 @@ fn test_approve_non_owner() {
         &0,
     );
     client.claim_bounty(&claimant, &id);
-    
+
     client.approve_completion(&other, &id); // Should panic
 }
 
@@ -251,7 +248,7 @@ fn test_cancel_non_owner() {
         &token.address,
         &0,
     );
-    
+
     client.cancel_bounty(&other, &id); // Should panic
 }
 
@@ -275,18 +272,21 @@ fn test_events() {
         &0,
     );
 
-    let post_events: std::vec::Vec<_> = env.events().all().into_iter().filter(|e| e.0 == client.address).collect();
-    assert_eq!(post_events.len(), 1);
-    
+    // `env.events().all()` only returns events from the *last* contract
+    // invocation (soroban-sdk 30 testutils), so each call is checked right
+    // after it runs instead of accumulating a running total.
+    let post_events = env.events().all().filter_by_contract(&client.address);
+    assert_eq!(post_events.events().len(), 1);
+
     // 2. Claim Event
     client.claim_bounty(&claimant, &id);
-    let claim_events: std::vec::Vec<_> = env.events().all().into_iter().filter(|e| e.0 == client.address).collect();
-    assert_eq!(claim_events.len(), 2);
+    let claim_events = env.events().all().filter_by_contract(&client.address);
+    assert_eq!(claim_events.events().len(), 1);
 
     // 3. Approve Event
     client.approve_completion(&owner, &id);
-    let approve_events: std::vec::Vec<_> = env.events().all().into_iter().filter(|e| e.0 == client.address).collect();
-    assert_eq!(approve_events.len(), 3);
+    let approve_events = env.events().all().filter_by_contract(&client.address);
+    assert_eq!(approve_events.events().len(), 1);
 
     // 4. Cancel Event (needs a new bounty)
     let id2 = client.post_bounty(
@@ -298,9 +298,9 @@ fn test_events() {
         &0,
     );
     client.cancel_bounty(&owner, &id2);
-    
-    let cancel_events: std::vec::Vec<_> = env.events().all().into_iter().filter(|e| e.0 == client.address).collect();
-    assert_eq!(cancel_events.len(), 5);
+
+    let cancel_events = env.events().all().filter_by_contract(&client.address);
+    assert_eq!(cancel_events.events().len(), 1);
 }
 
 #[test]

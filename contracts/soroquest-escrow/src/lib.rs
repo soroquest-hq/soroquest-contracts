@@ -39,7 +39,7 @@ impl SoroQuestEscrow {
 
         // Transfer token (e.g. USDC) from owner into contract escrow.
         let token_client = TokenClient::new(&env, &token);
-        token_client.transfer(&owner, &env.current_contract_address(), &amount);
+        token_client.transfer(&owner, env.current_contract_address(), &amount);
 
         let id = increment_bounty_count(&env);
         let bounty = Bounty {
@@ -61,11 +61,7 @@ impl SoroQuestEscrow {
     }
 
     /// Claim an open bounty. Marks it `Claimed` and records the claimant.
-    pub fn claim_bounty(
-        env: Env,
-        claimant: Address,
-        bounty_id: u64,
-    ) -> Result<(), SoroQuestError> {
+    pub fn claim_bounty(env: Env, claimant: Address, bounty_id: u64) -> Result<(), SoroQuestError> {
         claimant.require_auth();
 
         let mut bounty = get_bounty(&env, bounty_id)?;
@@ -119,11 +115,7 @@ impl SoroQuestEscrow {
     /// Allowed when:
     /// - Status is `Open` (always).
     /// - Status is `Claimed` and `claim_deadline` has passed.
-    pub fn cancel_bounty(
-        env: Env,
-        owner: Address,
-        bounty_id: u64,
-    ) -> Result<(), SoroQuestError> {
+    pub fn cancel_bounty(env: Env, owner: Address, bounty_id: u64) -> Result<(), SoroQuestError> {
         owner.require_auth();
 
         let mut bounty = get_bounty(&env, bounty_id)?;
