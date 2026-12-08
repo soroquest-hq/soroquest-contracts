@@ -23,8 +23,11 @@ jobs:
       - name: Build
         run: cargo build --locked
 
+      - name: Format check
+        run: cargo fmt --all -- --check
+
       - name: Clippy
-        run: cargo clippy --locked -- -D warnings
+        run: cargo clippy --all-targets --locked -- -D warnings
 
       - name: Run unit & integration tests
         run: cargo test --locked
