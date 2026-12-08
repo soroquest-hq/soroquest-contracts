@@ -20,14 +20,20 @@ jobs:
           targets: wasm32v1-none
           components: clippy, rustfmt
 
+      - name: Install Stellar CLI
+        uses: stellar/stellar-cli@v30.0.1
+
       - name: Build
         run: cargo build --locked
 
+      - name: Format check
+        run: cargo fmt --all -- --check
+
       - name: Clippy
-        run: cargo clippy --locked -- -D warnings
+        run: cargo clippy --all-targets --locked -- -D warnings
 
       - name: Run unit & integration tests
         run: cargo test --locked
 
       - name: Build WASM contract target
-        run: cargo build --target wasm32v1-none --release --locked
+        run: stellar contract build

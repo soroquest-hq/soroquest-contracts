@@ -7,7 +7,7 @@ The SoroQuest smart contract is an escrow system for managing bounties on the St
 ## Prerequisites
 
 - Rust toolchain (`rustup`)
-- `wasm32-unknown-unknown` target (`rustup target add wasm32-unknown-unknown`)
+- `wasm32v1-none` target (`rustup target add wasm32v1-none`)
 - Stellar CLI (`cargo install --locked stellar-cli --features opt`)
 
 ## Building and Testing

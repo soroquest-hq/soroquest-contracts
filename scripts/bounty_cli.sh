@@ -21,7 +21,7 @@ Usage:
 
 Examples:
   $0 get 1
-  $0 list 0 10
+  $0 list 1 10
 EOF
     exit 1
 }
@@ -44,14 +44,14 @@ case "$COMMAND" in
             get_bounty --bounty_id "$BOUNTY_ID"
         ;;
     list)
-        START="${1:-0}"
+        START="${1:-1}"
         LIMIT="${2:-20}"
-        echo "Listing bounties from $START (limit $LIMIT)..."
+        echo "Listing bounties from ID $START (limit $LIMIT)..."
         stellar contract invoke \
             --id "$CONTRACT_ID" \
             --network "$NETWORK" \
             -- \
-            list_bounties --status 0 --start "$START" --limit "$LIMIT"
+            list_bounties --start_id "$START" --limit "$LIMIT"
         ;;
     *)
         echo "Command: $COMMAND (Requires active signer session)"
