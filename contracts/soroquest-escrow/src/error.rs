@@ -58,4 +58,6 @@ pub enum SoroQuestError {
     LinkTooLong = 28,
     /// `reason` exceeds the maximum allowed length.
     ReasonTooLong = 29,
+    /// `submit_work` called with an empty `link`.
+    LinkRequired = 30,
 }

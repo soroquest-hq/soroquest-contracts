@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # SoroQuest Contract Verification Script
-CONTRACT_ID="${1:-CA7C6LGWPTZVUTZX7EXJVLWCQG6DVWPROBPO3FGXYKEY4W5H4HRPO5UV}"
+CONTRACT_ID="${1:-CDAXXZPWBKY6JYW3UCKEPAJQEKTF6F52RHJWZGLWRLDVB2VCUPOSJMIR}"
 NETWORK="${2:-testnet}"
 
 echo "=== Verifying SoroQuest Escrow Contract on Stellar ==="
