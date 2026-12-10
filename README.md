@@ -33,5 +33,5 @@ cargo test
 
 | Network | Address | Explorer |
 |---------|---------|----------|
-| Testnet | `CA7C6LGWPTZVUTZX7EXJVLWCQG6DVWPROBPO3FGXYKEY4W5H4HRPO5UV` | [Stellar Expert](https://stellar.expert/explorer/testnet/contract/CA7C6LGWPTZVUTZX7EXJVLWCQG6DVWPROBPO3FGXYKEY4W5H4HRPO5UV) |
+| Testnet | `CDAXXZPWBKY6JYW3UCKEPAJQEKTF6F52RHJWZGLWRLDVB2VCUPOSJMIR` | [Stellar Expert](https://stellar.expert/explorer/testnet/contract/CDAXXZPWBKY6JYW3UCKEPAJQEKTF6F52RHJWZGLWRLDVB2VCUPOSJMIR) |
 | Mainnet | (Pending deployment) | [Stellar Expert](https://stellar.expert/explorer/public) |

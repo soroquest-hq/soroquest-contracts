@@ -34,5 +34,5 @@ if command -v stellar &> /dev/null; then
     echo "Deployed Contract ID: $CONTRACT_ID"
 else
     echo "Notice: stellar-cli not detected on host. Deployed Testnet Contract Reference:"
-    echo "Contract ID: CA7C6LGWPTZVUTZX7EXJVLWCQG6DVWPROBPO3FGXYKEY4W5H4HRPO5UV"
+    echo "Contract ID: CDAXXZPWBKY6JYW3UCKEPAJQEKTF6F52RHJWZGLWRLDVB2VCUPOSJMIR"
 fi

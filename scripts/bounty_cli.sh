@@ -4,7 +4,7 @@ set -euo pipefail
 # SoroQuest Bounty CLI Interaction Helper
 # Helper wrapper for invoking SoroQuest contract methods using stellar-cli
 
-CONTRACT_ID="${CONTRACT_ID:-CA7C6LGWPTZVUTZX7EXJVLWCQG6DVWPROBPO3FGXYKEY4W5H4HRPO5UV}"
+CONTRACT_ID="${CONTRACT_ID:-CDAXXZPWBKY6JYW3UCKEPAJQEKTF6F52RHJWZGLWRLDVB2VCUPOSJMIR}"
 NETWORK="${NETWORK:-testnet}"
 
 usage() {

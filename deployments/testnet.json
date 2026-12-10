@@ -1,6 +1,8 @@
 {
-  "contract_id": "CA7C6LGWPTZVUTZX7EXJVLWCQG6DVWPROBPO3FGXYKEY4W5H4HRPO5UV",
-  "deployed_at": "2026-09-17T11:00:00Z",
+  "contract_id": "CDAXXZPWBKY6JYW3UCKEPAJQEKTF6F52RHJWZGLWRLDVB2VCUPOSJMIR",
+  "deployed_at": "2026-12-10T19:07:40Z",
   "network": "testnet",
-  "wasm_hash": ""
+  "wasm_hash": "196b0d76daf3529c4a47071e241194e5572c03e7abbafaa5b9feddfeadc8c75f",
+  "deploy_tx": "61332c8e395a5eecd8476ad9b38266747df8f0fd6c8a1cf4ebb7500add6f0100",
+  "upload_wasm_tx": "95a229e188ee0fdc9ff2a5e2beaedb9682c7e6fe727c9cba554c2e27f03d0052"
 }
