@@ -91,6 +91,7 @@ Numbers `1`-`9` are unchanged from earlier phases and never get reused.
 - `27` `DescriptionTooLong`
 - `28` `LinkTooLong`
 - `29` `ReasonTooLong`
+- `30` `LinkRequired` — `submit_work` called with an empty `link`.
 
 ---
 
@@ -148,7 +149,7 @@ the recorded claimant, and only by `claim_deadline`. Starts the review
 window (`review_ends = ledger + review_window`).
 
 **Parameters:** `claimant: Address` (must authorize), `bounty_id: u64`,
-`link: String` (max 200 bytes).
+`link: String` (required, non-empty, max 200 bytes).
 
 **Returns:** `Result<(), SoroQuestError>`
 

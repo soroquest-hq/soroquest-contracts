@@ -172,6 +172,9 @@ impl SoroQuestEscrow {
         if now > bounty.claim_deadline {
             return Err(SoroQuestError::ClaimDeadlinePassed);
         }
+        if link.is_empty() {
+            return Err(SoroQuestError::LinkRequired);
+        }
         if link.len() > MAX_LINK_LEN {
             return Err(SoroQuestError::LinkTooLong);
         }

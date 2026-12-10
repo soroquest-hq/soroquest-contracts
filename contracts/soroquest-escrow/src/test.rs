@@ -465,6 +465,19 @@ fn test_submit_work_link_too_long() {
     assert_eq!(result, Err(Ok(SoroQuestError::LinkTooLong)));
 }
 
+#[test]
+fn test_submit_work_link_required() {
+    let (env, client) = setup();
+    let a = actors(&env);
+    let (token, token_admin) = create_token(&env, &a.admin);
+    token_admin.mint(&a.owner, &1000);
+    let id = post_default(&env, &client, &a.owner, &a.arbiter, &token.address, 500);
+    client.claim_bounty(&a.claimant, &id);
+
+    let result = client.try_submit_work(&a.claimant, &id, &txt(&env, ""));
+    assert_eq!(result, Err(Ok(SoroQuestError::LinkRequired)));
+}
+
 // ---------------------------------------------------------------------------
 // approve_completion
 // ---------------------------------------------------------------------------
